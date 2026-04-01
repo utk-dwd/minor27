@@ -1,0 +1,19 @@
+{
+  "name": "urban-heatmap",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "npm@10.9.3",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "dev:F": "turbo run dev --filter=F",
+    "dev:B": "turbo run dev --filter=B"
+  },
+  "devDependencies": {
+    "turbo": "^2.4.0"
+  }
+}
