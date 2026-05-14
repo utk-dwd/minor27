@@ -1,63 +1,71 @@
-/**
- * types/index.ts - Shared TypeScript Type Definitions
- *
- * Defines all interfaces used across the frontend application
- * for weather data, heatmap points, insight results, forecast,
- * historical annual means, and geolocation state.
- */
-
-export interface WeatherData {
-  latitude: number;
-  longitude: number;
-  temperature: number;
-  humidity: number;
-  windSpeed: number;
-  weatherCode: number;
-  time: string;
-}
-
-export interface HeatmapPoint {
+export interface UhiGridCell {
   lat: number;
-  lon: number;
-  intensity: number;
-  temperature: number;
+  lng: number;
+  uhi: number;
+  adjustedTemp: number;
 }
 
-export interface CoolingPathNode {
-  lat: number;
-  lon: number;
-  temperature: number;
-  priority: number;
+export interface GridBbox {
+  south: number;
+  west: number;
+  north: number;
+  east: number;
 }
 
-export interface InsightResult {
-  severity: 'low' | 'moderate' | 'high' | 'extreme';
-  currentTemperature: number;
+export interface GridResponse {
+  gridSize: number;
+  bbox: GridBbox;
+  baseTemp: number;
   heatIndex: number;
+  cells: UhiGridCell[];
+}
+
+export interface Intervention {
+  action: string;
+  cost: string;
+  reduction: string;
+}
+
+export interface AIAnalysis {
+  area: string;
+  severity: 'Low' | 'Moderate' | 'High' | 'Extreme';
   riskLevel: string;
   peakTime: string;
-  shortTermActions: string[];
-  longTermInterventions: string[];
-  predictedTrend: string;
-  optimalCoolingPath: CoolingPathNode[];
+  interventions: Intervention[];
+  flora: string[];
 }
 
-export interface HourlyForecast {
-  time: string[];
-  temperature: number[];
-  humidity: number[];
-  windSpeed: number[];
+export interface ImdContext {
+  sunrise: string | null;
+  sunset: string | null;
+  heatWarning: string | null;
+  warningColor: string | null;
 }
 
-export interface AnnualMean {
-  year: number;
-  value: number;
+export interface UhiContext {
+  baseTemp: number;
+  heatIndex: number;
+  streetCount: number;
+  buildingCount: number;
+  greenCount: number;
+  waterCount: number;
+  uhiMin: number;
+  uhiMax: number;
+  uhiAvg: number;
+  hotCellPct: number;
+  gridSize: number;
+  bboxKm: number;
+  imd: ImdContext | null;
 }
 
-export interface GeoLocation {
-  lat: number;
-  lon: number;
-  name: string;
+export interface InsightResponse {
+  analysis: AIAnalysis;
+  meta: UhiContext;
 }
 
-export type ViewName = 'heatmap' | 'urgency' | 'about' | 'resources';
+export interface SearchResult {
+  lat: string;
+  lon: string;
+  display_name: string;
+  boundingbox: string[];
+}
